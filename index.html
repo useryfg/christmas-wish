@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" content="#04070d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2304070d'/%3E%3Cpath d='M32 6l5 16 16 2-12 11 3 17-12-8-12 8 3-17-12-11 16-2z' fill='%23e7c07d'/%3E%3C/svg%3E">
-<title>圣诞奇境 · 一封写给你的冬夜来信</title>
-<meta name="description" content="一座可以走进去的雪夜奇境：12 米星树、冰晶宫殿、极光摩天轮与镜面冰湖。为朋友点亮的 3D 圣诞网页。">
+<title>圣诞奇境 · 写给最爱的人的一封冬夜来信</title>
+<meta name="description" content="写给最爱的人的一封雪夜来信：12 米星树、冰晶宫殿、极光摩天轮与镜面冰湖，在浏览器里为 TA 亮起。">
   <link rel="canonical" href="https://useryfg.github.io/christmas-wish/">
   <meta property="og:url" content="https://useryfg.github.io/christmas-wish/">
   <meta property="og:site_name" content="圣诞奇境">
@@ -17,8 +17,8 @@
   <meta name="twitter:image" content="https://useryfg.github.io/christmas-wish/og.jpg">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="圣诞奇境 · 一封写给你的冬夜来信">
-<meta property="og:description" content="12 米星树、冰晶宫殿、极光摩天轮与镜面冰湖，在浏览器里为你亮起。">
+<meta property="og:title" content="圣诞奇境 · 写给最爱的人的一封冬夜来信">
+<meta property="og:description" content="写给最爱的人的一封雪夜来信：12 米星树、冰晶宫殿、极光摩天轮与镜面冰湖。">
 <style>
 /* =========================================================
    鍦ｈ癁濂囧 路 A Christmas Wish
@@ -86,6 +86,8 @@ body.started .hud{opacity:1;visibility:visible}
 .tool.on .waves{display:block}
 .tool.on .slash{display:none}
 .tool .slash{display:block}
+.brand,.tools{transition:opacity .8s ease, transform .8s ease}
+body.starlight .brand,body.starlight .tools{opacity:0;transform:translateY(-6px);pointer-events:none}
 
 /* ---------- bottom ---------- */
 .bottom{display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -312,19 +314,19 @@ body.started .hud{opacity:1;visibility:visible}
       <div class="eyebrow">A Christmas Wish</div>
       <h1>圣诞<em>奇境</em></h1>
       <div class="sub">
-        <span>致 <b id="hudTo">我最好的朋友</b></span>
+        <span>致 <b id="hudTo">我的宝贝</b></span>
         <span class="dot"></span>
         <span>为你点亮整座雪夜</span>
       </div>
     </div>
     <div class="tools">
-      <button class="tool" id="btnPhotos" title="把照片挂上树" aria-label="挂照片">
+      <button class="tool" id="btnPhotos" title="把我们的照片挂上树" aria-label="挂照片">
         <svg viewBox="0 0 24 24"><rect x="3.4" y="5.2" width="16.4" height="13.6" rx="1.8"/><circle cx="8.4" cy="10.1" r="1.6"/><path d="M4.4 17.2l5-5 3.6 3.6 2.4-2.4 4.1 4.1"/><path d="M18.2 2.4v4M16.2 4.4h4"/></svg>
       </button>
       <button class="tool" id="btnSound" title="圣诞音乐" aria-label="开关音乐">
         <svg viewBox="0 0 24 24" class="speaker"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="slash" d="M17 8l6 8M23 8l-6 8"/></svg>
       </button>
-      <button class="tool" id="btnShare" title="分享给朋友" aria-label="分享">
+      <button class="tool" id="btnShare" title="分享给 TA" aria-label="分享">
         <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
       </button>
     </div>
@@ -334,7 +336,7 @@ body.started .hud{opacity:1;visibility:visible}
     <div class="hint" id="hint">
       <span>拖动旋转</span><i class="sep"></i>
       <span>滚轮缩放</span><i class="sep"></i>
-      <span>点击夜空放一场烟花</span>
+      <span>点击夜空，放一场只给我们的烟花</span>
     </div>
     <div class="spellbar" id="spellbar">
       <button class="spell" data-spell="wish"><span class="ico">✦</span><span class="lbl">星愿</span></button>
@@ -348,7 +350,7 @@ body.started .hud{opacity:1;visibility:visible}
   </div>
 </div>
 
-<div class="flash" id="flash"><div class="txt"><div class="t1">Merry Christmas</div><div class="t2">圣 诞 快 乐</div></div></div>
+<div class="flash" id="flash"><div class="txt"><div class="t1">Merry Christmas</div><div class="t2">我 爱 你</div></div></div>
 
 <!-- ============ LETTER ============ -->
 <div class="overlay" id="letterOverlay">
@@ -358,8 +360,8 @@ body.started .hud{opacity:1;visibility:visible}
         <div class="env-top"><span>A letter from the snow</span><span class="seal-mini">✦</span><span>No. 1225</span></div>
         <div class="env-inner">
           <div class="env-kicker">for you, only you</div>
-          <div class="env-name" id="envTo">我最好的朋友<small>收件人 · Recipient</small></div>
-          <div class="env-note">今年冬天，我在雪夜广场为你种了一棵树。<br>一万两千颗星光，刚好够照亮你回来的路。</div>
+          <div class="env-name" id="envTo">我的宝贝<small>收件人 · Recipient</small></div>
+          <div class="env-note">今年冬天，我在雪夜广场为你种了一棵树。<br>一万两千颗星光，刚好够照亮你笑起来的样子。</div>
           <button class="seal" id="seal" aria-label="拆开信封"><span>❄</span></button>
           <div class="seal-hint">拆开信封</div>
         </div>
@@ -367,9 +369,9 @@ body.started .hud{opacity:1;visibility:visible}
       </div>
       <div class="letter-body" id="letterBody">
         <div class="letter-head"><span>Merry Christmas</span><span id="letterDate">12 / 25</span></div>
-        <h2 id="letterHello">亲爱的 我最好的朋友：</h2>
+        <h2 id="letterHello">亲爱的 我的宝贝：</h2>
         <div class="letter-copy" id="letterCopy"></div>
-        <div class="letter-sign" id="letterSign">—— 你的朋友</div>
+        <div class="letter-sign" id="letterSign">—— 爱你的我</div>
         <div class="letter-actions">
           <span class="tiny">戴上耳机，雪会更好听</span>
           <button class="btn-enter" id="btnEnter">推开雪夜之门 &nbsp;→</button>
@@ -384,13 +386,13 @@ body.started .hud{opacity:1;visibility:visible}
   <div class="panel">
     <button class="close" id="closeShare" aria-label="关闭">✕</button>
     <div class="kicker">Make it personal</div>
-    <h3>把这片雪夜送给 TA</h3>
-    <p>写上 TA 的名字，生成专属链接。<br>TA 打开时，整座奇境都会为这个名字亮起。</p>
+    <h3>把这片雪夜送给最爱的人</h3>
+    <p>写上 TA 的名字，生成只属于你们的链接。<br>TA 打开时，整座奇境都会为这个名字亮起。</p>
     <div class="field-row">
       <div class="field"><label for="inTo">收件人</label><input id="inTo" maxlength="24" placeholder="TA 的名字"></div>
       <div class="field"><label for="inFrom">署名</label><input id="inFrom" maxlength="24" placeholder="你的名字"></div>
     </div>
-    <div class="field"><label for="inMsg">想说的话（可选）</label><textarea id="inMsg" rows="3" maxlength="160" placeholder="愿你被这个世界温柔以待。"></textarea></div>
+    <div class="field"><label for="inMsg">想说的话（可选）</label><textarea id="inMsg" rows="3" maxlength="160" placeholder="想和你一起看很多场雪。"></textarea></div>
     <div class="field"><label>专属链接</label>
       <div class="copy-row"><div class="readonly" id="shareLink"></div><button class="btn" id="btnCopy">复制</button></div>
     </div>
@@ -406,8 +408,8 @@ body.started .hud{opacity:1;visibility:visible}
   <div class="panel photo-panel">
     <button class="close" id="closePhotos" aria-label="关闭">✕</button>
     <div class="kicker">Our memories</div>
-    <h3>把回忆挂上树</h3>
-    <p>选几张照片，它们会变成小相框，挂在圣诞树上。<br>照片只留在你的浏览器里；导出网页时才会一起打包。</p>
+    <h3>把我们的照片挂上树</h3>
+    <p>选几张我们的照片，它们会变成小相框，挂在圣诞树上。<br>照片只留在你的浏览器里；导出网页时才会一起打包。</p>
     <div class="photo-drop" id="photoDrop" role="button" tabindex="0">
       <input type="file" id="photoInput" accept="image/*" multiple hidden aria-label="选择照片">
       <div class="drop-icon">＋</div>
@@ -420,7 +422,7 @@ body.started .hud{opacity:1;visibility:visible}
       <button class="btn ghost" id="btnClearPhotos">清空</button>
       <button class="btn" id="btnExportPhotos">导出带照片的网页</button>
     </div>
-    <div class="note">发给朋友时，请发「导出」后的 HTML；照片已经包含在里面。</div>
+    <div class="note">发给 TA 时，请发「导出」后的 HTML；照片已经包含在里面。</div>
   </div>
 </div>
 
@@ -453,8 +455,8 @@ const embedEl = document.getElementById('xmas-embed');
 let EMBED = {};
 try { EMBED = embedEl ? JSON.parse(embedEl.textContent || '{}') : {}; } catch (e) { EMBED = {}; }
 const CFG = {
-  to: clean(Q.get('to'), 24) || clean(EMBED.to, 24) || '我最好的朋友',
-  from: clean(Q.get('from'), 24) || clean(EMBED.from, 24) || '你的朋友',
+  to: clean(Q.get('to'), 24) || clean(EMBED.to, 24) || '我的宝贝',
+  from: clean(Q.get('from'), 24) || clean(EMBED.from, 24) || '爱你的我',
   msg: clean(Q.get('msg'), 160) || clean(EMBED.msg, 160) || ''
 };
 
@@ -2747,8 +2749,8 @@ async function makePolaroid(file) {
   g.font = '600 24px Georgia, "Times New Roman", serif';
   g.fillText('M E R R Y   C H R I S T M A S', W / 2, 652);
   g.fillStyle = 'rgba(150,48,46,.9)';
-  g.font = '400 38px Georgia, "Times New Roman", serif';
-  g.fillText('♡', W / 2, 702);
+  g.font = '400 30px Georgia, "Times New Roman", serif';
+  g.fillText('♡  my love', W / 2, 702);
   g.fillStyle = 'rgba(116,86,46,.82)';
   g.font = '400 18px Georgia, "Times New Roman", serif';
   g.fillText('12  ·  25', W / 2, 736);
@@ -3425,7 +3427,7 @@ onUpdate((t, dt) => {
 
 /* ---------- star words ---------- */
 const textGroup = new THREE.Group();
-textGroup.position.set(0, 16.4, -16);
+textGroup.position.set(0, 20, -18);
 textGroup.visible = false;
 scene.add(textGroup);
 let textMat;
@@ -3440,18 +3442,18 @@ let textMat;
   g.font = '600 108px Georgia, "Times New Roman", serif';
   g.fillText('MERRY CHRISTMAS', cw / 2, 176);
   g.font = '400 118px "Songti SC","SimSun","Noto Serif SC",serif';
-  g.fillText('圣 诞 快 乐', cw / 2, 348);
+  g.fillText('我 爱 你', cw / 2, 300);
   const data = g.getImageData(0, 0, cw, ch).data;
   const targets = [];
   const step = 2;
   for (let y = 0; y < ch; y += step) {
     for (let x = 0; x < cw; x += step) {
       if (data[(y * cw + x) * 4 + 3] > 120) {
-        targets.push([(x / cw - .5) * 34, (.5 - y / ch) * 13.5]);
+        targets.push([(x / cw - .5) * 30, (.5 - y / ch) * 12.2]);
       }
     }
   }
-  const N = Math.min(IS_MOBILE ? 2600 : 4300, targets.length);
+  const N = Math.min(IS_MOBILE ? 2800 : 4000, targets.length);
   const pos = new Float32Array(N * 3);
   const start = new Float32Array(N * 3);
   const end = new Float32Array(N * 3);
@@ -3471,7 +3473,7 @@ let textMat;
     end[i * 3 + 1] = ty + rand(-.06, .06);
     end[i * 3 + 2] = rand(-.4, .4);
     pos[i * 3] = sx; pos[i * 3 + 1] = sy; pos[i * 3 + 2] = sz;
-    size[i] = rand(.12, .3);
+    size[i] = ty < 0 ? rand(.16, .3) : rand(.1, .24);
     delay[i] = rng() * .55;
     phase[i] = rng() * TAU;
   }
@@ -3499,7 +3501,7 @@ let textMat;
         p.x += sin(uTime*1.6 + aPhase*3.0) * .06;
         p.y += cos(uTime*1.4 + aPhase*2.0) * .06;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        gl_PointSize = min(12.0*uDpr, aSize * uDpr * (800.0 / max(1.0, -mv.z)));
+        gl_PointSize = min(12.0*uDpr, aSize * uDpr * (700.0 / max(1.0, -mv.z)));
         gl_Position = projectionMatrix * mv;
         vA = .55 + .45 * sin(uTime * 2.2 + aPhase * 5.0);
         vMix = k;
@@ -3513,11 +3515,11 @@ let textMat;
         vec3 col = mix(uColorA, uColorB, vMix * .8);
         gl_FragColor = vec4(col * a * vA * uOpacity, 1.0);
       }`,
-    transparent: true, depthWrite: false, blending: ADD, fog: false
+    transparent: true, depthWrite: false, depthTest: false, blending: ADD, fog: false
   });
   const pts = new THREE.Points(geo, textMat);
   pts.frustumCulled = false;
-  pts.renderOrder = 18;
+  pts.renderOrder = 30;
   textGroup.add(pts);
 }
 let textT = -1;
@@ -3526,7 +3528,9 @@ function castStarText() {
   textGroup.visible = true;
   textMat.uniforms.uProgress.value = 0;
   textMat.uniforms.uOpacity.value = 1;
-  showFlash();
+  document.body.classList.add('starlight');
+  clearTimeout(castStarText._t);
+  castStarText._t = setTimeout(() => document.body.classList.remove('starlight'), 9000);
   chime(1046, .1); chime(1318, .08); chime(1568, .06);
 }
 onUpdate((t, dt) => {
@@ -3861,18 +3865,18 @@ const hasOverlayOpen = () => !$('letterOverlay').classList.contains('hidden');
 
 /* ---------- personalization ---------- */
 const DEFAULT_LETTER = [
-  '今年，我把整座雪夜广场搬进了浏览器。',
+  '今年冬天，我把整座雪夜广场搬进了浏览器。',
   '一棵十二米的星树，一座冰晶宫殿，',
-  '极光下的摩天轮，和一面能照见星光的冰湖。',
+  '极光下的摩天轮，和一面能照见我们的冰湖。',
   '',
-  '没有买到足够好的礼物，',
-  '就把这一万两千颗星光都送给你吧。',
-  '愿你往后的每个冬夜，都有一盏灯为你亮着。'
+  '想和你一起看雪，',
+  '也想把这一万两千颗星光都挂在你窗前。',
+  '往后的每个冬夜，我都想做替你留灯的那个人。'
 ].join('\n');
 
 function letterText() {
   if (CFG.msg) {
-    return `${CFG.msg}\n\n雪已经落好了，树也亮起来了。\n点一下夜空，会有一场只为你绽放的烟花。`;
+    return `${CFG.msg}\n\n雪已经落好了，树也亮起来了。\n点一下夜空，会有一场只属于我们的烟花。`;
   }
   return DEFAULT_LETTER;
 }
@@ -3885,11 +3889,11 @@ function applyPersonalization() {
   $('letterHello').textContent = `亲爱的 ${CFG.to}：`;
   $('letterCopy').textContent = letterText();
   $('letterSign').textContent = `—— ${CFG.from}`;
-  $('inTo').value = CFG.to === '我最好的朋友' ? '' : CFG.to;
-  $('inFrom').value = CFG.from === '你的朋友' ? '' : CFG.from;
+  $('inTo').value = CFG.to === '我的宝贝' ? '' : CFG.to;
+  $('inFrom').value = CFG.from === '爱你的我' ? '' : CFG.from;
   $('inMsg').value = CFG.msg;
-  document.title = CFG.to === '我最好的朋友'
-    ? '圣诞奇境 · 一封写给你的冬夜来信'
+  document.title = CFG.to === '我的宝贝'
+    ? '圣诞奇境 · 写给最爱的人的一封冬夜来信'
     : `致 ${CFG.to} · 圣诞奇境`;
   const desc = document.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute('content', `为 ${CFG.to} 点亮的一万两千颗星光：12 米星树、冰晶宫殿、极光摩天轮与镜面冰湖。`);
@@ -3980,10 +3984,10 @@ $('btnEnter').addEventListener('click', () => {
   beginReveal();
   document.body.classList.add('started');
   $('letterOverlay').classList.add('hidden');
-  setTimeout(() => toast('拖动旋转 · 滚轮缩放 · 点击夜空放一场烟花', 3800), 1600);
+  setTimeout(() => toast('拖动看看 · 点击夜空，会有只属于我们的烟花', 3800), 1600);
   setTimeout(() => {
     if (typeof photoData !== 'undefined' && !photoData.length) {
-      toast('右上角的照片按钮，可以把你们的照片挂上树', 3800);
+      toast('右上角的照片按钮，把我们的照片挂上树', 3800);
     }
   }, 7600);
   setTimeout(() => {
@@ -4009,13 +4013,13 @@ $('btnSound').addEventListener('click', () => {
 
 /* ---------- share ---------- */
 function buildLink() {
-  const to = clean($('inTo').value, 24) || '我最好的朋友';
-  const from = clean($('inFrom').value, 24) || '你的朋友';
+  const to = clean($('inTo').value, 24) || '我的宝贝';
+  const from = clean($('inFrom').value, 24) || '爱你的我';
   const msg = clean($('inMsg').value, 160);
   const base = location.href.split('#')[0].split('?')[0];
   const q = new URLSearchParams();
-  if (to !== '我最好的朋友') q.set('to', to);
-  if (from !== '你的朋友') q.set('from', from);
+  if (to !== '我的宝贝') q.set('to', to);
+  if (from !== '爱你的我') q.set('from', from);
   if (msg) q.set('msg', msg);
   const s = q.toString();
   return { url: s ? `${base}?${s}` : base, to, from, msg };
@@ -4042,8 +4046,8 @@ function openShare() {
   $('shareModal').classList.add('show');
 }
 function applyModalValues() {
-  $('inTo').value = CFG.to === '我最好的朋友' ? '' : CFG.to;
-  $('inFrom').value = CFG.from === '你的朋友' ? '' : CFG.from;
+  $('inTo').value = CFG.to === '我的宝贝' ? '' : CFG.to;
+  $('inFrom').value = CFG.from === '爱你的我' ? '' : CFG.from;
   $('inMsg').value = CFG.msg;
 }
 $('btnShare').addEventListener('click', openShare);
@@ -4162,7 +4166,7 @@ function makePostcard() {
   g.fillText('— 愿星光落在你肩上 —', 80, H - 268);
 
   // message
-  const msg = CFG.msg || '这一夜，整座雪夜广场都为你亮着。';
+  const msg = CFG.msg || '这一夜，整座雪夜广场都为我们亮着。';
   g.fillStyle = 'rgba(244,236,220,.82)';
   g.font = '400 26px "Songti SC","STSong","PingFang SC",sans-serif';
   const lines = wrapText(g, msg, W - 300).slice(0, 3);
