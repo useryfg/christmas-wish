@@ -1,6 +1,6 @@
 # 圣诞奇境 · A Christmas Wish
 
-**写给最爱的人的一封雪夜来信。**
+**写给雷芯瑶的一封雪夜来信。**
 
 **在线访问：<https://useryfg.github.io/christmas-wish/>**
 
@@ -79,4 +79,4 @@ GitHub Pages 会自动重新发布（约 1 分钟）。
 - 渲染引擎：[three.js r149](https://threejs.org/)（MIT，已内联）。
 - 音乐：WebAudio 程序化合成。
 
-圣诞快乐，我的宝贝。愿每个冬夜都有我替你留灯。
+雷芯瑶，圣诞快乐。余生每个冬夜都有我。
